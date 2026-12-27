@@ -423,6 +423,38 @@
         .is-playing .eq-bar:nth-child(2) { animation: eqBar 0.65s ease-in-out infinite 0.15s; }
         .is-playing .eq-bar:nth-child(3) { animation: eqBar 0.85s ease-in-out infinite 0.3s; }
         .is-playing .eq-bar:nth-child(4) { animation: eqBar 0.7s ease-in-out infinite 0.1s; }
+        /* Bottom Running Shubh Vivah Ribbon */
+.shubh-marquee-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 35;
+    background: linear-gradient(90deg, #4D121C 0%, #6E1E2B 50%, #4D121C 100%);
+    border-top: 1px solid rgba(223, 195, 130, 0.55);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 8px 0;
+    box-shadow: 0 -4px 18px rgba(45, 12, 18, 0.25);
+}
+
+.shubh-marquee-track {
+    display: inline-block;
+    animation: shubhScroll 26s linear infinite;
+    color: #F3E5BE;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+}
+
+.shubh-marquee-track span {
+    margin: 0 28px;
+}
+
+@keyframes shubhScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
     </style>
 </head>
 <body class="paper-texture antialiased selection:bg-gold/25 selection:text-taupe-deep">
@@ -700,6 +732,7 @@
                         </div>
                         <h3 class="font-display text-2xl sm:text-3xl text-taupe-dark tracking-wide mb-2">Haldi</h3>
                         <p class="font-sans text-xs sm:text-sm tracking-[0.2em] uppercase text-maroon font-medium">30th January 2027</p>
+                        <p class="font-serif italic text-taupe text-lg mt-1">2:15 PM</p>
                     </div>
 
                     <!-- Reception & Dinner -->
@@ -804,7 +837,7 @@
     </audio>
     <input type="file" id="music-file-input" accept="audio/*" class="hidden">
 
-    <div id="music-player" class="fixed bottom-5 right-5 z-40 flex items-center gap-3 bg-maroon-dark/92 backdrop-blur-md text-gold-pale border border-gold/45 rounded-full pl-4 pr-2 py-2 shadow-[0_14px_34px_rgba(30,10,14,0.45)]">
+    <div id="music-player" class="fixed bottom-5 right-12 z-40 flex items-center gap-3 bg-maroon-dark/92 backdrop-blur-md text-gold-pale border border-gold/45 rounded-full pl-4 pr-2 py-2 shadow-[0_14px_34px_rgba(30,10,14,0.45)]">
         <div class="flex items-end gap-[2.5px] h-4 w-4 justify-center" aria-hidden="true">
             <span class="eq-bar"></span>
             <span class="eq-bar"></span>
