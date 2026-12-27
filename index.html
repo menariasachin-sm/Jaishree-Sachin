@@ -823,6 +823,33 @@
          JAVASCRIPT: GUARANTEED ENVELOPE OPEN, SHRINK-SCROLL, FIREWORKS & PETALS
          ========================================================= -->
     <script>
+        window.weddingEnvelopeOpened = false;
+        window.openWeddingEnvelope = function () {
+            if (window.weddingEnvelopeOpened) return;
+            window.weddingEnvelopeOpened = true;
+
+            var screen = document.getElementById('envelope-screen');
+            var trigger = document.getElementById('envelope-trigger');
+            var audio = document.getElementById('bg-music');
+
+            if (trigger) trigger.classList.add('open');
+
+            if (audio) {
+                audio.play().catch(function () {});
+            }
+
+            setTimeout(function () {
+                if (screen) screen.classList.add('hidden-screen');
+                document.body.classList.add('invitation-ready');
+            }, 3400);
+        };
+    </script>
+
+    <!-- =========================================================
+         JAVASCRIPT: GUARANTEED ENVELOPE OPEN, SHRINK-SCROLL, FIREWORKS & PETALS
+         ========================================================= -->
+    <script>
+        <script>
         document.addEventListener('DOMContentLoaded', function () {
             /* Toast helper */
             const toastEl = document.getElementById('toast');
