@@ -934,6 +934,21 @@
 
             audio.addEventListener('play', function () { updatePlayerUI(true); });
             audio.addEventListener('pause', function () { updatePlayerUI(false); });
+            /* Stop music when the user closes/minimizes the tab or locks the phone */
+            function stopMusicOnLeave() {
+                if (audio && !audio.paused) {
+                    audio.pause();
+                }
+            }
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) {
+                    stopMusicOnLeave();
+                }
+            });
+
+            window.addEventListener('pagehide', stopMusicOnLeave);
+            window.addEventListener('beforeunload', stopMusicOnLeave);
 
             toggleBtn.addEventListener('click', function (e) {
                 e.stopPropagation();
